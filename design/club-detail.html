@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liffey Canoe Club — PaddleHub</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+
+    /* ── Photo reel ── */
+    .photo-reel {
+      width: min(calc(100% - 2rem), var(--max-width, 1100px));
+      margin: 1.5rem auto 0;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 180px 180px;
+      gap: 6px;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+
+    .photo-reel-item {
+      background: var(--accent);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .photo-reel-item:first-child {
+      grid-row: 1 / 3;
+    }
+
+    .photo-reel-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-reel-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      opacity: 0.35;
+      background: var(--accent);
+    }
+
+    /* ── Club header ── */
+    .club-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .club-crest {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(61,122,138,0.1);
+      border: 2px solid rgba(61,122,138,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .club-header-info h1 {
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .club-location {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0.15rem 0 0;
+      font-family: var(--font-body);
+    }
+
+    /* ── Section cards ── */
+    .club-sections {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .club-section-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 1.35rem 1.5rem 1.4rem;
+    }
+
+    .club-section-card.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .club-section-card h2 {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 0.85rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .club-section-card p {
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.6;
+      margin: 0;
+      font-family: var(--font-body);
+    }
+
+    .club-section-card p + p {
+      margin-top: 0.6rem;
+    }
+
+    /* ── Disciplines ── */
+    .discipline-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .discipline-item {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.4rem 0.75rem 0.4rem 0.55rem;
+      background: rgba(61,122,138,0.07);
+      border: 1px solid rgba(61,122,138,0.18);
+      border-radius: var(--radius-lg);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-deep);
+      font-family: var(--font-body);
+    }
+
+    .discipline-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ── Membership tiers ── */
+    .membership-tiers {
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .membership-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--font-body);
+    }
+
+    .membership-row:last-child { border-bottom: none; }
+
+    .membership-label {
+      font-size: 0.88rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .membership-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.1rem;
+    }
+
+    .membership-price {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent-deep);
+    }
+
+    /* ── Courses ── */
+    .courses-list {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .course-item {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .course-item:last-child { border-bottom: none; }
+
+    .course-badge {
+      display: inline-flex;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      white-space: nowrap;
+      font-family: var(--font-body);
+      flex-shrink: 0;
+      margin-top: 0.12rem;
+    }
+
+    .course-badge-intro { background: rgba(61,122,138,0.1); color: var(--accent-deep); border: 1px solid rgba(61,122,138,0.25); }
+    .course-badge-inter { background: rgba(80,130,180,0.1); color: #2848a0; border: 1px solid rgba(80,130,180,0.3); }
+    .course-badge-adv   { background: rgba(180,90,120,0.1); color: #7a2848; border: 1px solid rgba(180,90,120,0.3); }
+
+    .course-info h4 {
+      font-size: 0.87rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 0.15rem;
+      font-family: var(--font-body);
+    }
+
+    .course-info p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 0;
+      font-family: var(--font-body);
+    }
+
+    /* ── Events list ── */
+    .events-list {
+      display: grid;
+      gap: 0;
+    }
+
+    .event-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--line);
+      gap: 1rem;
+    }
+
+    .event-row:last-child { border-bottom: none; }
+
+    .event-row-name {
+      font-size: 0.87rem;
+      color: var(--text);
+      font-family: var(--font-body);
+    }
+
+    .event-row-date {
+      font-size: 0.77rem;
+      color: var(--muted);
+      font-family: var(--font-body);
+      white-space: nowrap;
+    }
+
+    /* ── Training timetable ── */
+    .timetable {
+      display: grid;
+      gap: 0;
+    }
+
+    .timetable-row {
+      display: grid;
+      grid-template-columns: 52px 1fr auto;
+      gap: 0.75rem;
+      align-items: center;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .timetable-row:last-child { border-bottom: none; }
+
+    .timetable-day {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-deep);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-family: var(--font-body);
+    }
+
+    .timetable-info { font-family: var(--font-body); }
+
+    .timetable-time {
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .timetable-desc {
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin-top: 0.08rem;
+    }
+
+    .timetable-level {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(61,122,138,0.08);
+      color: var(--accent-deep);
+      border: 1px solid rgba(61,122,138,0.18);
+      font-family: var(--font-body);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 640px) {
+      .club-sections { grid-template-columns: 1fr; }
+      .photo-reel { grid-template-columns: 1fr 1fr; grid-template-rows: 140px 140px 140px; }
+      .photo-reel-item:first-child { grid-row: 1; grid-column: 1 / 3; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav" aria-label="Main navigation">
+    <span class="site-nav-brand">PaddleHub</span>
+    <div class="site-nav-links">
+      <a href="index.html">Home</a>
+      <a href="members.html">Members</a>
+      <a href="clubs.html" class="active">Clubs</a>
+      <a href="events.html">Events</a>
+      <a href="results.html">Results</a>
+      <a href="about.html">About</a>
+    </div>
+  </nav>
+
+  <!-- Photo reel -->
+  <div class="photo-reel" aria-label="Club photos">
+    <div class="photo-reel-item">
+      <div class="photo-reel-placeholder">🛶</div>
+    </div>
+    <div class="photo-reel-item">
+      <div class="photo-reel-placeholder">🌊</div>
+    </div>
+    <div class="photo-reel-item">
+      <div class="photo-reel-placeholder">🏆</div>
+    </div>
+    <div class="photo-reel-item">
+      <div class="photo-reel-placeholder">🚣</div>
+    </div>
+    <div class="photo-reel-item">
+      <div class="photo-reel-placeholder">🛶</div>
+    </div>
+  </div>
+
+  <main class="page-shell">
+
+    <div style="margin: 1rem 0 0.25rem;">
+      <a href="clubs.html" style="font-size: 0.83rem; color: var(--muted); display: inline-flex; align-items: center; gap: 0.3rem; font-family: var(--font-body);">← All Clubs</a>
+    </div>
+
+    <!-- Club header -->
+    <div class="club-header" style="margin-bottom: 1.25rem;">
+      <div class="club-crest" aria-hidden="true">🛶</div>
+      <div class="club-header-info">
+        <h1>Liffey Canoe Club</h1>
+        <p class="club-location">Lucan, Co. Dublin · Founded 1962 · Leinster</p>
+      </div>
+    </div>
+
+    <!-- Stats row -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <span class="stat-value">124</span>
+        <span class="stat-label">Members</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">62+</span>
+        <span class="stat-label">Years Active</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">18</span>
+        <span class="stat-label">National Titles</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">4</span>
+        <span class="stat-label">Disciplines</span>
+      </div>
+    </div>
+
+    <!-- Sections grid -->
+    <div class="club-sections">
+
+      <!-- About -->
+      <div class="club-section-card full-width">
+        <h2>About the Club</h2>
+        <p>Liffey Canoe Club is one of Ireland's oldest and most decorated canoe clubs, based on the River Liffey at Lucan Weir in Co. Dublin. We welcome paddlers of all levels — from complete beginners to competitive athletes competing at national and international level.</p>
+        <p>The club fields athletes across Slalom, Sprint, Wildwater, and Marathon disciplines, with structured development pathways from junior through to senior competition. Our base at Lucan Weir is one of the finest whitewater training venues in the country.</p>
+      </div>
+
+      <!-- Disciplines -->
+      <div class="club-section-card">
+        <h2>Kayaking Disciplines</h2>
+        <div class="discipline-grid">
+          <div class="discipline-item"><span class="discipline-dot"></span>Slalom</div>
+          <div class="discipline-item"><span class="discipline-dot"></span>Wildwater</div>
+          <div class="discipline-item"><span class="discipline-dot"></span>Marathon</div>
+          <div class="discipline-item"><span class="discipline-dot"></span>Sprint</div>
+        </div>
+      </div>
+
+      <!-- Membership -->
+      <div class="club-section-card">
+        <h2>Membership</h2>
+        <div class="membership-tiers">
+          <div class="membership-row">
+            <div>
+              <div class="membership-label">Adult</div>
+              <div class="membership-note">18+ · Full club access</div>
+            </div>
+            <span class="membership-price">€120/yr</span>
+          </div>
+          <div class="membership-row">
+            <div>
+              <div class="membership-label">Student</div>
+              <div class="membership-note">Full-time student with valid ID</div>
+            </div>
+            <span class="membership-price">€75/yr</span>
+          </div>
+          <div class="membership-row">
+            <div>
+              <div class="membership-label">Junior</div>
+              <div class="membership-note">Under 18</div>
+            </div>
+            <span class="membership-price">€55/yr</span>
+          </div>
+          <div class="membership-row">
+            <div>
+              <div class="membership-label">Family</div>
+              <div class="membership-note">2 adults + children</div>
+            </div>
+            <span class="membership-price">€210/yr</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Courses -->
+      <div class="club-section-card">
+        <h2>Courses</h2>
+        <div class="courses-list">
+          <div class="course-item">
+            <span class="course-badge course-badge-intro">Intro</span>
+            <div class="course-info">
+              <h4>Beginner Kayaking</h4>
+              <p>4-week intro course · Saturday mornings · All equipment provided</p>
+            </div>
+          </div>
+          <div class="course-item">
+            <span class="course-badge course-badge-inter">Inter</span>
+            <div class="course-info">
+              <h4>Moving Water Skills</h4>
+              <p>River safety & technique · Requires basic flat water competency</p>
+            </div>
+          </div>
+          <div class="course-item">
+            <span class="course-badge course-badge-adv">Adv</span>
+            <div class="course-info">
+              <h4>Slalom Race Training</h4>
+              <p>Competitive programme · Invite only · Gate training on the Liffey</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Events -->
+      <div class="club-section-card">
+        <h2>Upcoming Events</h2>
+        <div class="events-list">
+          <div class="event-row">
+            <span class="event-row-name">Liffey Descent 2026</span>
+            <span class="event-row-date">18 Oct 2026</span>
+          </div>
+          <div class="event-row">
+            <span class="event-row-name">National Slalom Championships</span>
+            <span class="event-row-date">8 Nov 2026</span>
+          </div>
+          <div class="event-row">
+            <span class="event-row-name">Club Closed Season Social</span>
+            <span class="event-row-date">12 Dec 2026</span>
+          </div>
+          <div class="event-row">
+            <span class="event-row-name">Spring Open Water Session</span>
+            <span class="event-row-date">14 Mar 2027</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Training Timetable -->
+      <div class="club-section-card">
+        <h2>Training Timetable</h2>
+        <div class="timetable">
+          <div class="timetable-row">
+            <span class="timetable-day">Tue</span>
+            <div class="timetable-info">
+              <div class="timetable-time">18:30 – 20:00</div>
+              <div class="timetable-desc">Beginner / Improver</div>
+            </div>
+            <span class="timetable-level">All welcome</span>
+          </div>
+          <div class="timetable-row">
+            <span class="timetable-day">Thu</span>
+            <div class="timetable-info">
+              <div class="timetable-time">18:30 – 20:30</div>
+              <div class="timetable-desc">Advanced / Competition</div>
+            </div>
+            <span class="timetable-level">Invite only</span>
+          </div>
+          <div class="timetable-row">
+            <span class="timetable-day">Sat</span>
+            <div class="timetable-info">
+              <div class="timetable-time">10:00 – 12:30</div>
+              <div class="timetable-desc">All levels · River skills</div>
+            </div>
+            <span class="timetable-level">All welcome</span>
+          </div>
+          <div class="timetable-row">
+            <span class="timetable-day">Sun</span>
+            <div class="timetable-info">
+              <div class="timetable-time">09:00 – 11:00</div>
+              <div class="timetable-desc">Fitness &amp; Race Training</div>
+            </div>
+            <span class="timetable-level">Competitive</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="site-footer" aria-label="Site footer">
+    <div class="footer-links">
+      <h3>Navigate</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="members.html">Members</a></li>
+        <li><a href="clubs.html">Clubs</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="results.html">Results</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+    <div class="footer-brand">
+      <h2>PaddleHub</h2>
+      <p>Canoeing Ireland's digital home</p>
+    </div>
+    <div class="footer-status">
+      <h3>Status</h3>
+      <p>Platform in development. Designed and built by <a href="https://github.com/gurhys/shauna-gurhy">Shauna Gurhy</a>.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
