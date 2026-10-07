@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -201,11 +201,11 @@
       font-family: var(--font-body);
     }
 
-    /* ── Club card grid ── */
+    /* ── Club list ── */
     #clubs-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 0.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
       margin-bottom: 3rem;
     }
 
@@ -213,32 +213,174 @@
       background: white;
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
-      padding: 0.85rem 1rem 0.7rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
+      overflow: hidden;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
 
     .club-card:hover {
       border-color: rgba(61,122,138,0.35);
-      box-shadow: 0 2px 12px rgba(30,53,64,0.08);
+      box-shadow: 0 2px 8px rgba(30,53,64,0.07);
     }
 
-    .club-card-top {
+    .club-card-row {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
+      flex-direction: row;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.65rem 1rem;
+    }
+
+    /* ── Expand button ── */
+    .club-expand-btn {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(30,53,64,0.05);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      transition: background 0.15s, color 0.15s;
+      padding: 0;
+    }
+
+    .club-expand-btn:hover {
+      background: rgba(61,122,138,0.1);
+      color: var(--accent-deep);
+      border-color: rgba(61,122,138,0.3);
+    }
+
+    .club-expand-btn::after {
+      content: '';
+      display: block;
+      width: 5px;
+      height: 5px;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      transform: rotate(45deg);
+      margin-top: -2px;
+      transition: transform 0.2s;
+    }
+
+    .club-card.open .club-expand-btn {
+      background: rgba(61,122,138,0.1);
+      color: var(--accent-deep);
+      border-color: rgba(61,122,138,0.3);
+    }
+
+    .club-card.open .club-expand-btn::after {
+      transform: rotate(-135deg);
+      margin-top: 3px;
+    }
+
+    /* ── Dropdown panel ── */
+    .club-dropdown {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.22s ease;
+      border-top: 0 solid var(--line);
+    }
+
+    .club-card.open .club-dropdown {
+      max-height: 140px;
+      border-top-width: 1px;
+    }
+
+    .dropdown-inner {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 0.75rem 1rem;
+      background: rgba(61,122,138,0.025);
+      flex-wrap: wrap;
+    }
+
+    .dropdown-chips {
+      display: flex;
+      gap: 0.3rem;
+      flex-shrink: 0;
+    }
+
+    .dropdown-chip {
+      display: inline-flex;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      background: white;
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-family: var(--font-body);
+    }
+
+    .dropdown-discs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .dropdown-actions {
+      display: flex;
       gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .dropdown-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.3rem 0.8rem;
+      background: var(--accent);
+      color: white;
+      border-radius: var(--radius-lg);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-decoration: none;
+      font-family: var(--font-body);
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .dropdown-btn-primary:hover { background: var(--accent-deep); }
+
+    .dropdown-btn-sec {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.3rem 0.8rem;
+      background: white;
+      color: var(--accent-deep);
+      border: 1px solid rgba(61,122,138,0.35);
+      border-radius: var(--radius-lg);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-decoration: none;
+      font-family: var(--font-body);
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .dropdown-btn-sec:hover { background: rgba(61,122,138,0.06); }
+
+    .club-card-top {
+      flex: 0 0 auto;
+      width: 300px;
+      min-width: 0;
     }
 
     .club-card-name {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
       color: var(--text);
       font-family: var(--font-body);
       line-height: 1.3;
-      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .badge-sm {
@@ -262,12 +404,17 @@
       font-size: 0.74rem;
       color: var(--muted);
       font-family: var(--font-body);
+      white-space: nowrap;
+      flex-shrink: 0;
+      width: 160px;
     }
 
     .club-card-discs {
       display: flex;
       flex-wrap: wrap;
       gap: 0.22rem;
+      flex: 1;
+      min-width: 0;
     }
 
     .disc-tag {
@@ -284,9 +431,9 @@
 
     .club-card-footer {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding-top: 0.1rem;
+      gap: 0.85rem;
+      flex-shrink: 0;
     }
 
     .club-view-link {
@@ -460,117 +607,10 @@
   </footer>
 
   <script src="ireland-map-data.js"></script>
+  <script src="clubs-data.js"></script>
   <script>
 
-    const clubData = [
-      { name: '12th Port Sandycove Canoe Club',                      county: 'Dublin',    province: 'Leinster', type: 'Scouts',           disciplines: [],                                                                              url: 'http://www.12portsandycove.com/' },
-      { name: '16th Port Skerries Sea Scouts',                       county: 'Dublin',    province: 'Leinster', type: 'Scouts',           disciplines: ['Sea Kayaking'],                                                                url: 'https://www.skerriesseascouts.org/' },
-      { name: '3rd Port Dalkey Sea Scouts',                          county: 'Dublin',    province: 'Leinster', type: 'Scouts',           disciplines: ['Sea Kayaking'],                                                                url: 'https://dalkeyseascouts.ie/' },
-      { name: '5th Port Dollymount Sea Scouts',                      county: 'Dublin',    province: 'Leinster', type: 'Scouts',           disciplines: ['Sea Kayaking'],                                                                url: 'https://www.5thportdollymount.ie/' },
-      { name: 'ATU QQI',                                             county: 'Mayo',      province: 'Connacht', type: 'Education/QQI',    disciplines: [],                                                                              url: null },
-      { name: 'Abbeyshrule Canoe Club',                              county: 'Longford',  province: 'Leinster', type: 'Club',             disciplines: [],                                                                              url: 'https://www.facebook.com/abbeyshrulecanoeclub' },
-      { name: 'Ardfinnan Canoe Club',                                county: 'Tipperary', province: 'Munster',  type: 'Club',             disciplines: [],                                                                              url: 'https://www.facebook.com/Ardfinnan-Canoe-Club-924044877638060/' },
-      { name: 'Athy Rowing & Canoeing Club',                         county: 'Kildare',   province: 'Leinster', type: 'Club',             disciplines: [],                                                                              url: 'https://www.facebook.com/AthyRowingCanoeing/' },
-      { name: 'Ballinrobe Kayak Club',                               county: 'Mayo',      province: 'Connacht', type: 'Club',             disciplines: [],                                                                              url: null },
-      { name: 'Ballintubber & District Kayaking Club',               county: 'Mayo',      province: 'Connacht', type: 'Club',             disciplines: [],                                                                              url: null },
-      { name: 'Balto Kayak Club',                                    county: 'Wicklow',   province: 'Leinster', type: 'Club',             disciplines: ['Surf', 'Recreational'],                                                        url: 'https://www.baltokayak.com/' },
-      { name: 'Barrowline Canoe Club',                               county: 'Laois',     province: 'Leinster', type: 'Club',             disciplines: [],                                                                              url: null },
-      { name: 'Bunclody Paddle Sports Club',                         county: 'Wexford',   province: 'Leinster', type: 'Club',             disciplines: ['Recreational'],                                                                url: 'https://bunclodypaddlesportsclub.ie/' },
-      { name: 'Cabra Kayak Club',                                    county: 'Dublin',    province: 'Leinster', type: 'Club',             disciplines: ['Whitewater', 'Freestyle'],                                                     url: 'https://www.cabrakayakclub.com/' },
-      { name: 'Canoe Centre',                                        county: 'Dublin',    province: 'Leinster', type: 'Academy/Provider', disciplines: ['Whitewater', 'Recreational'],                                                  url: 'https://www.canoecentre.com/' },
-      { name: 'Carrick Paddlers',                                    county: 'Tipperary', province: 'Munster',  type: 'Club',             disciplines: [],                                                                              url: null },
-      { name: 'Carrick on Shannon Canoe Club',                       county: 'Leitrim',   province: 'Connacht', type: 'Club',             disciplines: [],                                                                              url: null },
-      { name: 'Castlebar Kayak Club',                                county: 'Mayo',      province: 'Connacht', type: 'Club',             disciplines: ['Whitewater', 'Sea Kayaking'],                                                  url: 'https://castlebarkayakclub9.wixsite.com/castlebarkayakclub' },
-      { name: 'Castleknock Community College Kayak Club',            county: 'Dublin',    province: 'Leinster', type: 'School',           disciplines: [],                                                                              url: null },
-      { name: 'Cavan Canoe Club',                                    county: 'Cavan',     province: 'Ulster',   type: 'Club',             disciplines: [],                                                                              url: 'https://www.facebook.com/CavanCC/' },
-      { name: 'Celbridge Paddlers',                                  county: 'Dublin',    province: 'Leinster', type: 'Club',             disciplines: ['Marathon', 'Sprint', 'Wild Water Racing', 'Recreational'],                     url: 'https://celbridgepaddlers.ie/' },
-      { name: 'Clongowes School',                                    county: 'Kildare',   province: 'Leinster', type: 'School',           disciplines: [],                                                                              url: null },
-      { name: 'Clonmel Canoe Club',                                  county: 'Tipperary', province: 'Munster',  type: 'Club',             disciplines: [],                                                                              url: 'https://www.facebook.com/clonmelcanoeclub/' },
-      { name: 'Defence Forces Kayak Club',                           county: 'Kildare',   province: 'Leinster', type: 'Club',             disciplines: [],                                                                              url: null },
-      { name: 'Donegal Sea and Surf Paddlers',                       county: 'Donegal',   province: 'Ulster',   type: 'Club',             disciplines: [],                                                                              url: null },
-      { name: 'Dublin City University Canoe Club',                   county: 'Dublin',    province: 'Leinster', type: 'University',       disciplines: ['Whitewater', 'Freestyle', 'Canoe Polo'],                                       url: 'https://dcuclubsandsocs.ie/club/canoe' },
-      { name: 'Dublin University Kayak Club',                        county: 'Dublin',    province: 'Leinster', type: 'University',       disciplines: ['Whitewater', 'Freestyle', 'Slalom', 'Sprint', 'Marathon', 'Canoe Polo'],      url: 'https://www.tcd.ie/sport/student-sport/sport-clubs/kayak--canoe/' },
-      { name: 'East Clare Paddlers',                                 county: 'Clare',     province: 'Munster',  type: 'Club',             disciplines: [],                                                                              url: null },
-      { name: 'East Coast Sea Kayaking Club',                        county: 'Dublin',    province: 'Leinster', type: 'Club',             disciplines: ['Sea Kayaking'],                                                                url: 'https://ecskc.eu/' },
-      { name: 'East Wall Watersports',                               county: 'Dublin',    province: 'Leinster', type: 'Club',             disciplines: [],                                                                              url: null },
-      { name: 'Edenderry Canoe Club',                                county: 'Offaly',    province: 'Leinster', type: 'Club',             disciplines: [],                                                                              url: 'https://www.facebook.com/CanoeClubEdenderry/' },
-      { name: 'Errit Kayak Club',                                    county: 'Roscommon', province: 'Connacht', type: 'Club',             disciplines: ['Whitewater', 'Sea Kayaking', 'Sprint', 'Recreational'],                       url: 'https://erritkayakclub.com/' },
-      { name: 'Funkytown Kayak School',                              county: 'Cork',      province: 'Munster',  type: 'Academy/Provider', disciplines: ['Sea Kayaking', 'Recreational'],                                               url: 'https://www.funkytown.ie/' },
-      { name: 'Galway Kayak Club',                                   county: 'Galway',    province: 'Connacht', type: 'Club',             disciplines: [],                                                                              url: 'https://www.facebook.com/galwaykayakclub/' },
-      { name: 'GoPaddle.ie Kayak Academy',                           county: 'Wexford',   province: 'Leinster', type: 'Academy/Provider', disciplines: ['Recreational'],                                                                url: 'https://gopaddle.ie/' },
-      { name: 'Graiguenamanagh Canoe Club',                          county: 'Kilkenny',  province: 'Leinster', type: 'Club',             disciplines: [],                                                                              url: 'https://www.facebook.com/graigcanoeclub/' },
-      { name: 'Inny Kayak Club',                                     county: 'Longford',  province: 'Leinster', type: 'Club',             disciplines: ['Whitewater'],                                                                  url: 'https://www.innykayakclub.com/' },
-      { name: 'Inventure Watersports',                               county: 'Roscommon', province: 'Connacht', type: 'Academy/Provider', disciplines: [],                                                                              url: null },
-      { name: 'Kayak le Cairde',                                     county: 'Westmeath', province: 'Leinster', type: 'Club',             disciplines: [],                                                                              url: null },
-      { name: 'Kerry Canoe Club',                                    county: 'Kerry',     province: 'Munster',  type: 'Club',             disciplines: ['Whitewater', 'Sea Kayaking', 'Surf'],                                          url: 'https://kerrycanoeclub.com/' },
-      { name: 'Kilcar Kayaking',                                     county: 'Donegal',   province: 'Ulster',   type: 'Club',             disciplines: [],                                                                              url: 'https://www.kilcarkayaking.ie/' },
-      { name: 'Kilcock Canoe Polo Club',                             county: 'Kildare',   province: 'Leinster', type: 'Club',             disciplines: ['Canoe Polo'],                                                                  url: 'https://kilcockcanoepoloclub.ie/' },
-      { name: 'Kilcullen Canoe Club',                                county: 'Kildare',   province: 'Leinster', type: 'Club',             disciplines: ['Marathon', 'Freestyle', 'Whitewater'],                                         url: 'https://www.kilcullencanoeclub.com/' },
-      { name: 'Kilfinane OETC',                                      county: 'Limerick',  province: 'Munster',  type: 'Education/QQI',    disciplines: ['Whitewater', 'Recreational'],                                                  url: 'https://www.kilfinaneoec.com/' },
-      { name: 'Kilkenny Aqua Canoe Club',                            county: 'Kilkenny',  province: 'Leinster', type: 'Club',             disciplines: [],                                                                              url: 'https://www.facebook.com/KilkennyAquaCanoeClub/' },
-      { name: 'Laois Kayak & Canoe Club',                            county: 'Laois',     province: 'Leinster', type: 'Club',             disciplines: [],                                                                              url: 'https://www.laoiskayak.com/' },
-      { name: 'Leenane Kayak Club',                                  county: 'Galway',    province: 'Connacht', type: 'Club',             disciplines: [],                                                                              url: null },
-      { name: 'Liffey Centre Kayak Academy',                         county: 'Dublin',    province: 'Leinster', type: 'Academy/Provider', disciplines: [],                                                                              url: null },
-      { name: 'Limerick Kayak Club',                                 county: 'Limerick',  province: 'Munster',  type: 'Club',             disciplines: ['Whitewater', 'Sea Kayaking', 'Canoe Polo', 'Slalom', 'Sprint', 'Marathon', 'Wild Water Racing', 'Surf', 'Freestyle'], url: 'https://limerickkayakclub.wordpress.com/' },
-      { name: 'Limerick Kayaking Academy',                           county: 'Limerick',  province: 'Munster',  type: 'Academy/Provider', disciplines: [],                                                                              url: 'https://limerickkayakingacademy.wordpress.com/' },
-      { name: 'Listowel Kayak Club',                                 county: 'Kerry',     province: 'Munster',  type: 'Club',             disciplines: [],                                                                              url: 'https://www.facebook.com/p/Listowel-Kayak-Club-100087970053092/' },
-      { name: 'Loch Cuain Canoe Club',                               county: 'Down',      province: 'Ulster',   type: 'Club',             disciplines: [],                                                                              url: null },
-      { name: 'Lough Allen Canoe Club',                              county: 'Leitrim',   province: 'Connacht', type: 'Club',             disciplines: [],                                                                              url: null },
-      { name: 'Lough Rynn Kayaking Club',                            county: 'Leitrim',   province: 'Connacht', type: 'Club',             disciplines: [],                                                                              url: 'https://www.facebook.com/loughrynnkayakingclub/' },
-      { name: 'Lucan Kayak Club',                                    county: 'Dublin',    province: 'Leinster', type: 'Club',             disciplines: ['Whitewater', 'Recreational'],                                                  url: 'https://lkc.ie/' },
-      { name: 'Malahide Sea Scouts',                                 county: 'Dublin',    province: 'Leinster', type: 'Scouts',           disciplines: ['Sea Kayaking'],                                                                url: 'https://www.malahideseascouts.ie/' },
-      { name: 'Malahide Swords Canoe Club',                          county: 'Dublin',    province: 'Leinster', type: 'Club',             disciplines: ['Sprint', 'Slalom', 'Sea Kayaking'],                                           url: 'https://mscc.ie/' },
-      { name: 'Meelick-Eyrecourt Kayak Club',                        county: 'Galway',    province: 'Connacht', type: 'Club',             disciplines: [],                                                                              url: 'http://meelickeyrecourtkayakclub.com/' },
-      { name: 'Mercy Kayak Club',                                    county: 'Sligo',     province: 'Connacht', type: 'School',           disciplines: [],                                                                              url: null },
-      { name: 'Metalman Paddlesports Club',                          county: 'Waterford', province: 'Munster',  type: 'Club',             disciplines: ['Marathon', 'Sprint'],                                                          url: 'https://metalmanpaddlesports.ie/' },
-      { name: 'Mhuinebheag Kayak SUP Club',                          county: 'Carlow',    province: 'Leinster', type: 'Club',             disciplines: [],                                                                              url: 'https://muinebeagkayaksupclub.ie/' },
-      { name: 'Monaghan Paddlers',                                   county: 'Monaghan',  province: 'Ulster',   type: 'Club',             disciplines: [],                                                                              url: 'https://www.facebook.com/profile.php?id=100094323912023' },
-      { name: 'Monasterevin Blueway Kayaking Club',                  county: 'Kildare',   province: 'Leinster', type: 'Club',             disciplines: [],                                                                              url: 'http://mbkc.ie/' },
-      { name: 'Moy Canoe Club',                                      county: 'Mayo',      province: 'Connacht', type: 'Club',             disciplines: [],                                                                              url: 'https://www.facebook.com/p/Moy-Canoe-Club-100057314443967/' },
-      { name: 'Mullingar Canoe Club',                                county: 'Westmeath', province: 'Leinster', type: 'Club',             disciplines: ['Whitewater', 'Canoe Polo', 'Surf'],                                           url: 'https://mullingarcanoeclub.wordpress.com/' },
-      { name: 'Mullingar Harbour Canoe Polo Club',                   county: 'Westmeath', province: 'Leinster', type: 'Club',             disciplines: ['Canoe Polo'],                                                                  url: 'https://mullingarcanoepolo.com/' },
-      { name: 'Munster Technological University Kayak Club (MTUKC)', county: 'Cork',      province: 'Munster',  type: 'University',       disciplines: [],                                                                              url: 'https://clubs.mtu.ie/clubs/cork/canoeing' },
-      { name: 'Newbridge College Canoe Club',                        county: 'Kildare',   province: 'Leinster', type: 'School',           disciplines: ['Whitewater', 'Recreational'],                                                  url: 'https://www.newbridgecollege.ie/page/Canoeing/18106/Index.html' },
-      { name: 'NorthWest Canoe Club',                                county: 'Leitrim',   province: 'Connacht', type: 'Club',             disciplines: ['Recreational', 'Sea Kayaking'],                                               url: 'https://northwestcanoeclub.ie/' },
-      { name: 'Petersburg OETC QQI',                                 county: 'Galway',    province: 'Connacht', type: 'Education/QQI',    disciplines: [],                                                                              url: 'https://www.facebook.com/petersburgOETC/' },
-      { name: 'Phoenix Kayak Club',                                  county: 'Cork',      province: 'Munster',  type: 'Club',             disciplines: ['Sea Kayaking', 'Whitewater', 'Surf'],                                          url: 'https://pkc.ie/' },
-      { name: 'Poulaphouca Paddlers',                                county: 'Wicklow',   province: 'Leinster', type: 'Club',             disciplines: ['Recreational', 'Sea Kayaking', 'Canoe Polo'],                                  url: 'https://www.poulaphoucapaddlers.com/' },
-      { name: 'QQI Achill Outdoor Education and Training Centre',    county: 'Mayo',      province: 'Connacht', type: 'Education/QQI',    disciplines: ['Sea Kayaking', 'Recreational'],                                               url: 'https://achilloutdoor.ie/' },
-      { name: 'QQI Colaiste Dhulaigh',                               county: 'Dublin',    province: 'Leinster', type: 'Education/QQI',    disciplines: ['Recreational'],                                                                url: 'https://www.dhulaigh.ie/' },
-      { name: 'QQI Gartan OETC',                                     county: 'Donegal',   province: 'Ulster',   type: 'Education/QQI',    disciplines: ['Sea Kayaking', 'Whitewater', 'Recreational'],                                 url: 'https://www.gartan.com/' },
-      { name: 'QQI Kerry College',                                   county: 'Kerry',     province: 'Munster',  type: 'Education/QQI',    disciplines: [],                                                                              url: 'https://kerrycollege.ie/campus-locations/killorglin-campus/' },
-      { name: 'QQI Kinsale College FEC',                             county: 'Cork',      province: 'Munster',  type: 'Education/QQI',    disciplines: [],                                                                              url: 'https://kinsalecampus.ie/' },
-      { name: 'QQI Sheilbaggan',                                     county: 'Wexford',   province: 'Leinster', type: 'Education/QQI',    disciplines: ['Sea Kayaking', 'Recreational'],                                               url: 'https://www.shielbagganoec.com/' },
-      { name: 'Ribbontail Paddlers Canoe Club',                      county: 'Meath',     province: 'Leinster', type: 'Club',             disciplines: [],                                                                              url: 'https://www.facebook.com/ribbontailpaddlers/' },
-      { name: 'Rockhoppers Kayak Club',                              county: 'Dublin',    province: 'Leinster', type: 'Club',             disciplines: [],                                                                              url: 'http://rockhoppers.ie/' },
-      { name: 'Rosbeg & Portnoo Watersports & Sailing Club',         county: 'Donegal',   province: 'Ulster',   type: 'Club',             disciplines: [],                                                                              url: 'https://www.facebook.com/RosbegPortnooSWC/' },
-      { name: 'Royal Canal Kayak Club',                              county: 'Dublin',    province: 'Leinster', type: 'Club',             disciplines: [],                                                                              url: 'http://royalcanalkayakclub.ie/' },
-      { name: 'SETU Waterford IT Kayak Club',                        county: 'Waterford', province: 'Munster',  type: 'University',       disciplines: [],                                                                              url: 'https://waterford.sportsclubsandsocieties.setu.ie/club/kayaking' },
-      { name: 'SPRAOIMARA Kayak Club',                               county: 'Galway',    province: 'Connacht', type: 'Club',             disciplines: ['Sea Kayaking', 'Recreational'],                                               url: 'https://www.spraoimara.ie/' },
-      { name: 'SVT Canoeing & Kayaking Club',                        county: 'Laois',     province: 'Leinster', type: 'Club',             disciplines: ['Recreational'],                                                                url: 'https://svtactivityandwellnesshub.com/svt-canoeing-kayaking-club/' },
-      { name: 'Salmon Leap Canoe Club',                              county: 'Kildare',   province: 'Leinster', type: 'Club',             disciplines: ['Marathon'],                                                                    url: 'http://www.salmonleapcanoeclub.com/' },
-      { name: 'Sandycove Kayak Club',                                county: 'Dublin',    province: 'Leinster', type: 'Club',             disciplines: ['Sea Kayaking'],                                                                url: 'https://www.sandycovekayak.com/' },
-      { name: 'Shannon Paddlers',                                    county: 'Clare',     province: 'Munster',  type: 'Club',             disciplines: ['Recreational', 'Whitewater'],                                                  url: 'https://shannonpaddlers.ie/' },
-      { name: 'Silverbridge Kayak Club',                             county: 'Meath',     province: 'Leinster', type: 'Club',             disciplines: [],                                                                              url: 'http://www.sbkc.ie/' },
-      { name: 'Sligo Grammar School',                                county: 'Sligo',     province: 'Connacht', type: 'School',           disciplines: ['Whitewater', 'Sprint'],                                                        url: 'https://www.sligogrammarschool.org/kayaking/' },
-      { name: 'Sligo Kayak Club',                                    county: 'Sligo',     province: 'Connacht', type: 'Club',             disciplines: ['Recreational'],                                                                url: 'https://sligokayakclub.com/' },
-      { name: 'Sneem Canoe and Kayak Club',                          county: 'Kerry',     province: 'Munster',  type: 'Club',             disciplines: [],                                                                              url: null },
-      { name: 'Summerhill College Kayak Club',                       county: 'Sligo',     province: 'Connacht', type: 'School',           disciplines: [],                                                                              url: null },
-      { name: 'TUD Canoe Club',                                      county: 'Dublin',    province: 'Leinster', type: 'University',       disciplines: ['Whitewater', 'Canoe Polo'],                                                    url: 'https://sport.tudublin.ie/clubs/canoe' },
-      { name: 'The Adventure Project Kayak Club',                    county: 'Dublin',    province: 'Leinster', type: 'Club',             disciplines: [],                                                                              url: 'https://www.theadventureproject.net/' },
-      { name: 'Thomastown Paddlers Canoe Club',                      county: 'Kilkenny',  province: 'Leinster', type: 'Club',             disciplines: ['Marathon'],                                                                    url: 'https://www.thomastownpaddlers.com/' },
-      { name: 'Trim Canoe Club',                                     county: 'Meath',     province: 'Leinster', type: 'Club',             disciplines: ['Whitewater', 'Freestyle', 'Sea Kayaking', 'Recreational'],                     url: 'https://trimcanoeclub.ie/' },
-      { name: 'Tullamore Canoe Club',                                county: 'Offaly',    province: 'Leinster', type: 'Club',             disciplines: ['Whitewater', 'Recreational'],                                                  url: 'https://www.tucc.ie/' },
-      { name: 'Tullow Kayak Club',                                   county: 'Carlow',    province: 'Leinster', type: 'Club',             disciplines: [],                                                                              url: 'https://www.facebook.com/tullow.kayakclub/' },
-      { name: 'University College Cork Canoe Club',                  county: 'Cork',      province: 'Munster',  type: 'University',       disciplines: ['Freestyle', 'Whitewater', 'Canoe Polo', 'Marathon'],                          url: 'https://www.ucc.ie/en/sport/clubs/canoe/' },
-      { name: 'University College Dublin Canoe Club',                county: 'Dublin',    province: 'Leinster', type: 'University',       disciplines: ['Whitewater', 'Freestyle', 'Canoe Polo', 'Marathon'],                          url: 'https://ucdcanoeclub.com/' },
-      { name: 'University of Limerick Kayak Club',                   county: 'Limerick',  province: 'Munster',  type: 'University',       disciplines: [],                                                                              url: 'https://www.facebook.com/ulkayak/' },
-      { name: 'Virginia Kayak Club',                                 county: 'Cavan',     province: 'Ulster',   type: 'Club',             disciplines: [],                                                                              url: 'https://www.facebook.com/groups/600825196944787/' },
-      { name: 'Waterford & Wexford Education and Training Board',    county: 'Wexford',   province: 'Leinster', type: 'Education/QQI',    disciplines: [],                                                                              url: 'https://www.wwetb.ie/youth-music-outdoor/outdoor-education-and-training/' },
-      { name: 'West Cork Kayak Club',                                county: 'Cork',      province: 'Munster',  type: 'Club',             disciplines: ['Sea Kayaking', 'Surf', 'Whitewater'],                                          url: 'https://westcorkkayakclub.com/' },
-      { name: 'Wet & Wild Kayak Club',                               county: 'Dublin',    province: 'Leinster', type: 'Club',             disciplines: [],                                                                              url: null },
-      { name: 'Wild Water Kayak Club',                               county: 'Dublin',    province: 'Leinster', type: 'Club',             disciplines: ['Whitewater', 'Marathon', 'Canoe Polo', 'Slalom', 'Wild Water Racing'],        url: 'https://www.wwkc.net/' },
-    ];
+
 
     // ── Filter state ──────────────────────────────────────────────────────────
     let activeCounty   = null;
@@ -615,15 +655,27 @@
 
       grid.innerHTML = filtered.map(c => `
         <div class="club-card">
-          <div class="club-card-top">
-            <span class="club-card-name">${esc(c.name)}</span>
-            <span class="${provinceBadgeClass(c.province)}">${esc(c.province)}</span>
+          <div class="club-card-row">
+            <div class="club-card-top">
+              <span class="club-card-name">${esc(c.name)}</span>
+            </div>
+            <div class="club-card-meta">${esc(c.county)} &middot; ${esc(c.type)}</div>
+            ${c.disciplines.length ? `<div class="club-card-discs">${c.disciplines.map(d => `<span class="disc-tag">${esc(d)}</span>`).join('')}</div>` : '<div class="club-card-discs"></div>'}
+            <button class="club-expand-btn" aria-expanded="false" aria-label="Show details"></button>
           </div>
-          <div class="club-card-meta">${esc(c.county)} &middot; ${esc(c.type)}</div>
-          ${c.disciplines.length ? `<div class="club-card-discs">${c.disciplines.map(d => `<span class="disc-tag">${esc(d)}</span>`).join('')}</div>` : ''}
-          <div class="club-card-footer">
-            <a href="club-detail.html" class="club-view-link">View →</a>
-            ${c.url ? `<a href="${c.url}" target="_blank" rel="noopener noreferrer" class="club-web-link">Website ↗</a>` : ''}
+          <div class="club-dropdown">
+            <div class="dropdown-inner">
+              <div class="dropdown-chips">
+                <span class="dropdown-chip">${esc(c.county)}</span>
+                <span class="dropdown-chip ${provinceBadgeClass(c.province)}">${esc(c.province)}</span>
+                <span class="dropdown-chip">${esc(c.type)}</span>
+              </div>
+              ${c.disciplines.length ? `<div class="dropdown-discs">${c.disciplines.map(d => `<span class="disc-tag">${esc(d)}</span>`).join('')}</div>` : ''}
+              <div class="dropdown-actions">
+                <a href="club-detail.html?id=${clubData.indexOf(c)}" class="dropdown-btn-primary">View Profile →</a>
+                ${c.url ? `<a href="${c.url}" target="_blank" rel="noopener noreferrer" class="dropdown-btn-sec">Website ↗</a>` : ''}
+              </div>
+            </div>
           </div>
         </div>
       `).join('');
@@ -718,6 +770,15 @@
       countyChip.classList.remove('visible');
       renderClubs();
     }
+
+    // ── Expand/collapse ───────────────────────────────────────────────────────
+    document.getElementById('clubs-grid').addEventListener('click', function (e) {
+      const btn = e.target.closest('.club-expand-btn');
+      if (!btn) return;
+      const card = btn.closest('.club-card');
+      const isOpen = card.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(isOpen));
+    });
 
     renderClubs();
 

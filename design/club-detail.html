@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Liffey Canoe Club — PaddleHub</title>
   <link rel="stylesheet" href="style.css">
+  <script src="clubs-data.js"></script>
   <style>
 
     /* ── Photo reel ── */
@@ -367,9 +368,10 @@
     <div class="club-header" style="margin-bottom: 1.25rem;">
       <div class="club-crest" aria-hidden="true">🛶</div>
       <div class="club-header-info">
-        <h1>Liffey Canoe Club</h1>
-        <p class="club-location">Lucan, Co. Dublin · Founded 1962 · Leinster</p>
+        <h1 id="club-name">Loading…</h1>
+        <p class="club-location" id="club-location"></p>
       </div>
+      <a id="club-website-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display:none;margin-left:auto;flex-shrink:0;font-size:0.83rem;">Visit Website ↗</a>
     </div>
 
     <!-- Stats row -->
@@ -387,7 +389,7 @@
         <span class="stat-label">National Titles</span>
       </div>
       <div class="stat-card">
-        <span class="stat-value">4</span>
+        <span class="stat-value" id="stat-disciplines">—</span>
         <span class="stat-label">Disciplines</span>
       </div>
     </div>
@@ -398,19 +400,13 @@
       <!-- About -->
       <div class="club-section-card full-width">
         <h2>About the Club</h2>
-        <p>Liffey Canoe Club is one of Ireland's oldest and most decorated canoe clubs, based on the River Liffey at Lucan Weir in Co. Dublin. We welcome paddlers of all levels — from complete beginners to competitive athletes competing at national and international level.</p>
-        <p>The club fields athletes across Slalom, Sprint, Wildwater, and Marathon disciplines, with structured development pathways from junior through to senior competition. Our base at Lucan Weir is one of the finest whitewater training venues in the country.</p>
+        <p id="club-about"></p>
       </div>
 
       <!-- Disciplines -->
       <div class="club-section-card">
         <h2>Kayaking Disciplines</h2>
-        <div class="discipline-grid">
-          <div class="discipline-item"><span class="discipline-dot"></span>Slalom</div>
-          <div class="discipline-item"><span class="discipline-dot"></span>Wildwater</div>
-          <div class="discipline-item"><span class="discipline-dot"></span>Marathon</div>
-          <div class="discipline-item"><span class="discipline-dot"></span>Sprint</div>
-        </div>
+        <div class="discipline-grid" id="club-disciplines"></div>
       </div>
 
       <!-- Membership -->
@@ -564,5 +560,59 @@
     </div>
   </footer>
 
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var id = parseInt(new URLSearchParams(window.location.search).get('id'), 10);
+      var club = (!isNaN(id) && id >= 0 && id < clubData.length) ? clubData[id] : null;
+
+      if (!club) {
+        document.title = 'Club not found — PaddleHub';
+        document.getElementById('club-name').textContent = 'Club not found';
+        document.getElementById('club-location').textContent = 'The requested club could not be found.';
+        document.getElementById('club-about').textContent = '';
+        document.getElementById('club-disciplines').innerHTML = '';
+        return;
+      }
+
+      document.title = club.name + ' — PaddleHub';
+      document.getElementById('club-name').textContent = club.name;
+      document.getElementById('club-location').textContent = 'Co. ' + club.county + ' · ' + club.province + ' · ' + club.type;
+
+      if (club.url) {
+        var btn = document.getElementById('club-website-btn');
+        btn.href = club.url;
+        btn.style.display = 'inline-flex';
+      }
+
+      document.getElementById('stat-disciplines').textContent = club.disciplines.length || '—';
+
+      var typeLabel = {
+        'Club':             'canoe and kayak club',
+        'University':       'university canoe club',
+        'School':           'school kayak club',
+        'Scouts':           'sea scout group with a kayaking programme',
+        'Academy/Provider': 'kayaking academy and activity provider',
+        'Education/QQI':    'QQI outdoor education centre'
+      }[club.type] || 'paddling club';
+
+      var about = club.name + ' is a ' + typeLabel + ' based in Co. ' + club.county + ', ' + club.province + '.';
+      if (club.disciplines.length) {
+        about += ' Active disciplines include ' + club.disciplines.join(', ') + '.';
+      }
+      about += club.url
+        ? ' For the latest information on sessions, membership, and events, visit their website.'
+        : ' Contact the club directly for information on sessions and membership.';
+      document.getElementById('club-about').textContent = about;
+
+      var discEl = document.getElementById('club-disciplines');
+      if (club.disciplines.length) {
+        discEl.innerHTML = club.disciplines.map(function (d) {
+          return '<div class="discipline-item"><span class="discipline-dot"></span>' + d + '</div>';
+        }).join('');
+      } else {
+        discEl.innerHTML = '<p style="font-size:0.87rem;color:var(--muted);margin:0;">Disciplines not listed — contact the club for more information.</p>';
+      }
+    });
+  </script>
 </body>
 </html>
